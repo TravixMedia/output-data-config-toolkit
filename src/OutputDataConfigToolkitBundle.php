@@ -15,17 +15,18 @@ namespace OutputDataConfigToolkitBundle;
 use OutputDataConfigToolkitBundle\DependencyInjection\OutputDataConfigToolkitExtension;
 use OutputDataConfigToolkitBundle\Tools\Installer;
 use Pimcore\Extension\Bundle\AbstractPimcoreBundle;
-use Pimcore\Extension\Bundle\PimcoreBundleAdminClassicInterface;
-use Pimcore\Extension\Bundle\Traits\BundleAdminClassicTrait;
 use Pimcore\Extension\Bundle\Traits\PackageVersionTrait;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 
 /**
- * @deprecated version 6.2
+ * @deprecated version 6.2 — classic-UI is gone; this fork keeps the bundle
+ * loadable on Pimcore 2026.x so the PHP API (Service, OutputDefinition,
+ * operators/values, Dao) remains usable via composer autoload. The CSS/JS
+ * paths and the PimcoreBundleAdminClassicInterface were removed because
+ * BundleAdminClassicTrait was deleted with the classic-backend sundown.
  */
-class OutputDataConfigToolkitBundle extends AbstractPimcoreBundle implements PimcoreBundleAdminClassicInterface
+class OutputDataConfigToolkitBundle extends AbstractPimcoreBundle
 {
-    use BundleAdminClassicTrait;
     use PackageVersionTrait;
 
     public function __construct()
@@ -45,39 +46,6 @@ class OutputDataConfigToolkitBundle extends AbstractPimcoreBundle implements Pim
     public function getContainerExtension(): ExtensionInterface
     {
         return new OutputDataConfigToolkitExtension();
-    }
-
-    public function getCssPaths(): array
-    {
-        return [
-            '/bundles/outputdataconfigtoolkit/css/admin.css'
-        ];
-    }
-
-    public function getJsPaths(): array
-    {
-        return [
-            '/bundles/outputdataconfigtoolkit/js/Bundle.js',
-            '/bundles/outputdataconfigtoolkit/js/OutputDataConfigTab.js',
-            '/bundles/outputdataconfigtoolkit/js/OutputDataConfigDialog.js',
-            '/bundles/outputdataconfigtoolkit/js/ClassTree.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/Abstract.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/value/DefaultValue.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/value/DimensionUnitField.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/value/DimensionUnitFieldText.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/value/StructuredTable.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/value/KeyValue.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/value/Numeric.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/Text.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/Group.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/Concatenator.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/Table.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/TableRow.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/TableCol.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/TranslateValue.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/CellFormater.js',
-            '/bundles/outputdataconfigtoolkit/js/outputDataConfigElements/operator/TextAddon.js',
-        ];
     }
 
     public function getInstaller(): Installer
