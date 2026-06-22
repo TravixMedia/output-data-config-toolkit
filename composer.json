@@ -5,8 +5,8 @@
   "prefer-stable": true,
   "minimum-stability": "dev",
   "require": {
-    "php": "~8.3.0 || ~8.4.0",
-    "pimcore/pimcore": "^12.3",
+    "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+    "pimcore/pimcore": "^12.3 || ^2026.0",
     "symfony/event-dispatcher-contracts": "^3.0"
   },
   "require-dev": {
